@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eatbitty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/index.css" />
+</head>
+<body>
+
+  <nav class="nav" id="navbar">
+    <div class="nav__logo">Eatbitty</div>
+    <ul class="nav__links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+    </ul>
+    <a href="#order" class="nav__cta">Order Now</a>
+    <button class="nav__burger" id="burger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#about" class="mobile-link">About</a></li>
+      <li><a href="#menu" class="mobile-link">Menu</a></li>
+      <li><a href="#order" class="mobile-link">Order</a></li>
+    </ul>
+  </div>
+
+  <section class="hero" id="home">
+    <div class="hero__bg-text">EATBITTY</div>
+    <div class="hero__content">
+      <p class="hero__eyebrow">Handcrafted in small batches</p>
+      <h1 class="hero__title">Born<br/><em>For your</em><br/>Cravings</h1>
+      <p class="hero__sub">Life's short, eat desserts first.</p>
+      <div class="hero__actions">
+        <a href="#menu" class="btn btn--primary">Explore Menu</a>
+        <a href="#order" class="btn btn--ghost">Place an Order</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about__container">
+      <div class="about__text">
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title">Made from the love<br/>of <em>sweet mornings</em></h2>
+        <p>Eatbitty began as a weekend ritual — stacks of golden pancakes dressed with whatever was ripe, sweet, or irresistible. What started in a home kitchen has grown into a small, passionate business dedicated to crafting dessert pancakes that feel like a celebration.</p>
+        <p>Every stack is made to order using stone-milled flour, free-range eggs, and local seasonal produce. No shortcuts. Just joy on a plate.</p>
+      </div>
+      <div class="about__stats">
+        <div class="stat">
+          <span class="stat__num">100%</span>
+          <span class="stat__label">Local ingredients</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num">5★</span>
+          <span class="stat__label">Customer love</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="menu__header">
+        <span class="section-label">Our Product</span>
+    </div>
+    <div class="menu__grid">
+        <div class="menu-card" data-item="Pan Coco">
+            <img src="img/pancake1.png" alt="Pan Coco" class="menu-card__image">
+            <div class="menu-card__body">
+                <h3>Pan Coco</h3>
+                <p>Fluffy warm stacks with chocolate syrup.</p>
+                <div class="menu-card__footer">
+                    <span class="price">Rp 15.000</span>
+                    <button class="add-btn" data-name="Pan Coco" data-price="15000">+ Add</button>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+
+  <section class="order" id="order">
+    <div class="order__container">
+      <div class="order__info">
+        <span class="section-label">Place Your Order</span>
+        <h2 class="section-title">Ready to<br/><em>indulge?</em></h2>
+        <p>Orders are fulfilled daily between <strong>8am – 2pm</strong>. Please place your order at least <strong>24 hours</strong> in advance. We deliver locally or you can pick up from our kitchen.</p>
+        <ul class="order__perks">
+          <li>🛵 &nbsp; Delivery or Pick Up in Malang</li>
+          <li>📞 &nbsp; We'll confirm by WhatsApp or email</li>
+        </ul>
+      </div>
+
+      <div class="order__form-wrap">
+        <div class="cart" id="cart">
+          <h3 class="cart__title">Your Cart <span id="cartCount">(0 items)</span></h3>
+          <ul class="cart__list" id="cartList">
+            <li class="cart__empty">No items yet. Add from the menu above!</li>
+          </ul>
+          <div class="cart__total" id="cartTotal" style="display:none;">
+            Total: <strong id="totalPrice">Rp0</strong>
+          </div>
+        </div>
+
+        <form class="order-form" id="orderForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name *</label>
+              <input type="text" id="fname" name="fname" placeholder="Jane" required />
+              <span class="form-error" id="fnameError"></span>
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name *</label>
+              <input type="text" id="lname" name="lname" placeholder="Doe" required />
+              <span class="form-error" id="lnameError"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+            <span class="form-error" id="emailError"></span>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="+62 000-0000-0000" required />
+            <span class="form-error" id="phoneError"></span>
+          </div>
+          <div class="form-group">
+            <label for="delivery">Fulfillment *</label>
+            <select id="delivery" name="delivery" required>
+              <option value="">Select an option</option>
+              <option value="pickup">Pick Up</option>
+              <option value="delivery">Local Delivery (+5k)</option>
+            </select>
+            <span class="form-error" id="deliveryError"></span>
+          </div>
+          <div class="form-group" id="addressGroup" style="display:none;">
+            <label for="address">Delivery Address *</label>
+            <input type="text" id="address" name="address" placeholder="123 Sweet Street, City" />
+            <span class="form-error" id="addressError"></span>
+          </div>
+          <div class="form-group">
+            <label for="date">Desired Date *</label>
+            <input type="date" id="date" name="date" required />
+            <span class="form-error" id="dateError"></span>
+          </div>
+          <div class="form-group">
+            <label for="notes">Special Notes / Allergies</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Any dietary needs or special requests..."></textarea>
+          </div>
+
+          <input type="hidden" id="cartData" name="cartData" />
+
+          <button type="submit" class="btn btn--primary btn--full" id="submitBtn" >
+            <span class="btn-text">Send My Order</span>
+            <span class="btn-loader" style="display:none;">Sending…</span>
+          </button>
+        </form>
+
+        <div class="form-success" id="formSuccess" style="display:none;">
+          <div class="success-icon">🥞</div>
+          <h3>Order received!</h3>
+          <p>Thank you! We'll confirm your order via email shortly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logo">EATBITTY</span>
+        <p>Handcrafted dessert pancakes,<br/>made with love & local ingredients.</p>
+      </div>
+      <div class="footer__links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#order">Order</a></li>
+        </ul>
+      </div>
+      <div class="footer__contact">
+        <h4>Find Us</h4>
+        <p>Malang, Jawa Timur, Indonesia</p>
+        <p><a href="www.instagram.com/eatbitty.me">Instagram</a></p>
+        <p><a href="mailto:hello@eatbitty.com">hello@eatbitty.com</a></p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Eatbitty. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/index.js"></script>
+</body>
+</html>
